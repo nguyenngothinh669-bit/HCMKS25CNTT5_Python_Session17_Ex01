@@ -2,10 +2,7 @@ raw_logs = []
 processed_logs = []
 
 def clean_raw_data() -> None:
-    """
-    Chức năng 1: Yêu cầu người dùng nhập log thô, sau đó sử dụng maketrans 
-    và translate để loại bỏ ký tự rác, cuối cùng tách chuỗi vào danh sách raw_logs.
-    """
+   
     global raw_logs
     print("\n--- NẠP DỮ LIỆU LOG ---")
     log_input = input("Nhập chuỗi log thô (cách nhau bởi dấu ;): ")
@@ -20,10 +17,7 @@ def clean_raw_data() -> None:
     print(f"Đã làm sạch và lưu {len(raw_logs)} dòng log vào hệ thống.")
 
 def filter_warning_logs() -> None:
-    """
-    Chức năng 2: Lọc các log cảnh báo mức độ cao (ERROR/CRITICAL) bằng List Comprehension.
-    Bẫy 1: Xử lý trường hợp raw_logs trống.
-    """
+    
     global raw_logs, processed_logs
     
     if not raw_logs:
@@ -42,10 +36,7 @@ def filter_warning_logs() -> None:
         print(f"- {log}")
 
 def mask_ip_addresses() -> list:
-    """
-    Chức năng 3: Che giấu 2 dải số cuối của địa chỉ IP trong log cảnh báo.
-    Bẫy 1 & 2: Kiểm tra dữ liệu rỗng và xử lý chuỗi không có IP an toàn.
-    """
+    
     global raw_logs, processed_logs
     
     if not raw_logs:
@@ -78,9 +69,7 @@ def mask_ip_addresses() -> list:
     return masked_logs
 
 def main() -> None:
-    """
-    Hàm khởi chạy giao diện dòng lệnh của hệ thống.
-    """
+    
     while True:
         print("\n============= SECURITY LOG ANALYZER =============")
         print("1. Nhập và làm sạch dữ liệu Log thô")
@@ -104,4 +93,5 @@ def main() -> None:
             print("\nLựa chọn không hợp lệ. Vui lòng chọn từ 1 đến 4.")
 
 if __name__ == "__main__":
-    main()
+    main() 
+    
